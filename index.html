@@ -248,6 +248,41 @@ kbd{
 .arch-card h3{margin:0 0 6px;font-size:14px}
 .arch-card p{margin:0 0 9px;font-size:12.6px;color:var(--text-secondary);line-height:1.58}
 
+/* Design Rationale section */
+.dr-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:900px){.dr-grid-3{grid-template-columns:1fr}}
+.dr-card{
+  background:var(--surface-0);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.dr-card .dr-kicker{font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.02em}
+.dr-card h3{margin:0;font-size:14px;font-weight:700}
+.dr-card p{margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.56}
+.dr-item-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.dr-item-list li{
+  font-size:12.3px;line-height:1.5;color:var(--text-secondary);
+  background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:7px 9px;
+}
+.dr-item-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:3px}
+.dr-item-head b{color:var(--text-primary);font-size:12.6px}
+.dr-note{
+  margin-top:14px;padding:12px 15px;border-radius:10px;
+  background:var(--surface-2);border-left:3.5px solid var(--line-strong);
+  font-size:12.5px;line-height:1.6;color:var(--text-secondary);
+}
+.dr-note b{color:var(--text-primary)}
+.dr-strategy{
+  margin-top:14px;padding:14px 17px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size:13px;line-height:1.65;color:var(--text-primary);
+}
+.dr-strategy .dr-slbl{font-size:11.6px;font-weight:750;color:var(--accent-on-soft);margin-bottom:4px}
+table.dr-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.dr-table th,table.dr-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+table.dr-table th{font-size:11.5px;color:var(--text-secondary);font-weight:680;background:var(--surface-0);white-space:nowrap}
+table.dr-table td{color:var(--text-secondary)}
+table.dr-table td:first-child{color:var(--text-primary)}
+
 /* Matrix table */
 .filter-bar{
   display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;
@@ -559,7 +594,8 @@ function renderCover() {
     <p>SymbAIR의 5대 구성 축(스튜디오 저작 · Connect 조합 · 기기 추상화 · 센싱/모델 서비스 · Runner 인프라)에 맞춰 선별한 UIST 논문 26편의 <b>① 문제 정의</b>, <b>② 메인 피규어</b>, <b>③ 플랫폼 기능·강점</b>, <b>④ Validation(워크숍·사용자 테스트·Metric)</b>을 원문 전수 조사로 정리했습니다.</p>
     <div class="cover-actions">
       <button class="btn primary" onclick="goPage(1)">1번 논문부터 한 장씩 보기 →</button>
-      <button class="btn" onclick="document.getElementById('matrixSection').scrollIntoView({behavior:'smooth'})">전체 26편 비교 매트릭스로 이동 ↓</button>
+      <button class="btn" onclick="document.getElementById('designRationaleSection').scrollIntoView({behavior:'smooth'})">Design Rationale 도출 사례 ↓</button>
+      <button class="btn" onclick="document.getElementById('matrixSection').scrollIntoView({behavior:'smooth'})">전체 26편 비교 매트릭스 ↓</button>
       <span class="kbd-hint">키보드 <kbd>←</kbd> <kbd>→</kbd> 페이지 넘기기 · <kbd>0</kbd> 표지</span>
     </div>
   </section>
@@ -751,6 +787,159 @@ function renderCover() {
           <button class="mini-chip" onclick="goPage(26)">Tea</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="panel" id="designRationaleSection" style="margin-bottom:18px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px">
+      <h2 style="margin:0">UIST 2015–2026 전수 조사: Design Rationale 도출 방식</h2>
+      <span class="pill soft">전수 2,350편 · 툴킷/플랫폼 후보 500편 + 26편 본문 분석</span>
+    </div>
+    <p class="pn">UIST에서 사전(Formative) 워크숍·참여형 코디자인으로 플랫폼/툴킷의 핵심 설계 근거(Design Rationale)를 도출한 사례와, 그 대신 UIST에서 더 흔히 쓰는 대안 방법론을 정리했습니다.</p>
+
+    <h3 style="margin:6px 0 6px;font-size:14px;font-weight:720">1. 사전 워크숍 · 참여형 코디자인으로 Design Rationale을 결정한 UIST 논문</h3>
+    <div class="table-wrap">
+      <table class="dr-table">
+        <thead>
+          <tr>
+            <th>논문 (연도)</th>
+            <th>원문 DOI</th>
+            <th>워크숍 · 코디자인으로 무엇을 결정했는가</th>
+            <th>SymbAIR 참고 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <b>Mul-O</b> <span class="td-yr">UIST '24 Main</span><br>
+              <button class="mini-chip" style="margin-top:4px" onclick="goPage(19)">→ #19 상세 보기</button>
+            </td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3654777.3676387" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td>HCI 연구자 5명과 <b>3회 참여형 디자인 워크숍</b>(48종 오일·키워드 카드 브레인스토밍 → 스케치 → 원칙 합의) + 비전문가 5명 WoZ를 거쳐 <b>4대 설계 원칙</b>과 ECA/TAP 이벤트 템플릿·REST API 아키텍처를 결정 <span style="color:var(--text-tertiary)">(초록엔 사후 15일 워크숍만 기재, 본문에 사전 워크숍 상세 수록)</span></td>
+            <td><b>가장 직접적인 정석 선례.</b> 사전 워크숍(원칙 도출) → 사후 15일 팀 워크숍(표현력·SUS 검증) 2단 구성</td>
+          </tr>
+          <tr>
+            <td><b>Lorgnette</b> <span class="td-yr">UIST '23 Main</span></td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3586183.3606817" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td>문헌 + <b>디자인 워크숍</b>에서 62개 코드 프로젝션 요구를 수집·분석해, <b>60%가 table · graph · form 3종 기본 추상화로 구현 가능함</b>을 정량 입증하고 프레임워크 설계 근거로 제시</td>
+            <td><b>"왜 하필 이 기본 블록/추상화인가?"</b>를 워크숍 수집 시나리오 커버리지(%)로 정당화하는 기법</td>
+          </tr>
+          <tr>
+            <td><b>PATHWiSE</b> <span class="td-yr">UIST '26 Main</span></td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3830398.3830492" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td>중학교 과학 교사·학생들과 <b>참여형 코디자인 활동</b>을 통해 비개발자용 노코드 trigger-action 모델, 멀티 로봇 플랫폼 배포, AI 보조 생성(교사 자율성 보존) 워크플로를 도출</td>
+            <td>SymbAIR의 <b>스튜디오 + 멀티 기기 배포 + AI 보조</b> 구조와 매우 유사</td>
+          </tr>
+          <tr>
+            <td><b>Daedalus in the Dark</b> <span class="td-yr">UIST '21 Main</span></td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3472749.3474754" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td>시각장애인(BLV) 7명과의 <b>코디자인</b>으로 레이저컷 조립 페인포인트를 도출하고, 여기서 <b>설계 휴리스틱·가이드라인</b>을 정립해 생성형 설계 도구(Daedalus)로 구현</td>
+            <td>코디자인 → 설계 휴리스틱 정립 → 도구 구현 → 신규 사용자 8명 검증의 깔끔한 파이프라인</td>
+          </tr>
+          <tr>
+            <td><b>Papeos</b> <span class="td-yr">UIST '23 Main</span></td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3586183.3606770" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td><b>포머티브 + 코디자인 스터디</b>를 통해 논문-발표영상 결합 저작·읽기 인터페이스의 설계 공간(design space)과 핵심 인터랙션을 도출</td>
+            <td>저작자+소비자 양면 인터페이스의 설계 공간을 코디자인으로 정의</td>
+          </tr>
+          <tr>
+            <td><b>ProgramAT · Graphionale · PACEE · When Stories Stop Early</b> <span class="td-yr">UIST '26</span></td>
+            <td>
+              <a class="doi-mini" href="https://doi.org/10.1145/3830397.3842457" target="_blank" rel="noopener" style="margin:1px">ProgramAT ↗</a>
+              <a class="doi-mini" href="https://doi.org/10.1145/3830398.3830638" target="_blank" rel="noopener" style="margin:1px">Graphionale ↗</a>
+              <a class="doi-mini" href="https://doi.org/10.1145/3830398.3830617" target="_blank" rel="noopener" style="margin:1px">PACEE ↗</a>
+              <a class="doi-mini" href="https://doi.org/10.1145/3830397.3841847" target="_blank" rel="noopener" style="margin:1px">Stories ↗</a>
+            </td>
+            <td>BLV 사용자(ProgramAT), 추론 시각화 사용자(Graphionale), 교사 5+부모 5(PACEE), 가족 6쌍(When Stories Stop Early) 대상 <b>포머티브 코디자인 세션·워크숍</b>에서 설계 요구사항을 도출해 AI/에이전트 저작 시스템을 구축</td>
+            <td>2026 UIST에서 <b>AI 저작·에이전트 시스템에 포머티브 코디자인을 결합하는 최신 추세</b></td>
+          </tr>
+          <tr>
+            <td><b>Digital Pen &amp; Paper Email</b> <span class="td-yr">UIST '17 Main</span></td>
+            <td><a class="doi-mini" href="https://doi.org/10.1145/3131785.3131827" target="_blank" rel="noopener">DOI ↗</a></td>
+            <td>고령자 22명과 두 지역에서 <b>다회 디자인 워크숍(participatory design)</b>을 진행하며 하드웨어+소프트웨어 프로토타입 요구사항을 반복 결정</td>
+            <td>하드웨어+소프트웨어 결합 시스템의 초기 참여형 디자인 워크숍 선례</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:18px 0 4px;font-size:14px;font-weight:720">2. UIST에서 워크숍 대신 더 흔히 쓰는 Design Rationale 도출 방식 (3대 주류 패턴)</h3>
+    <div class="dr-grid-3">
+      <div class="dr-card">
+        <span class="dr-kicker">대안 A · 포커스 그룹 / 장기 이해관계자 자문</span>
+        <h3>실제 협업·사용 맥락에서 핵심 요구 도출</h3>
+        <p>단발성 워크숍 대신 포커스 그룹 세션이나 장기간 이해관계자 자문·수업 관찰로 설계 목표(Design Goals)를 정립합니다.</p>
+        <ul class="dr-item-list">
+          <li>
+            <div class="dr-item-head"><b>Do You See What I See?</b> <span class="td-yr">UIST '25</span> <a class="doi-mini" href="https://doi.org/10.1145/3746059.3747667" target="_blank" rel="noopener">DOI ↗</a></div>
+            포커스 그룹 세션으로 야외 협업 MR에서 AR-VR 동기화 부재 문제를 도출해 라이브 보행자 아바타 시스템 설계
+          </li>
+          <li>
+            <div class="dr-item-head"><b>Living Papers</b> <span class="td-yr">UIST '23</span> <button class="mini-chip" onclick="goPage(25)">→ #25</button> <a class="doi-mini" href="https://doi.org/10.1145/3586183.3606791" target="_blank" rel="noopener">DOI ↗</a></div>
+            1년간 다분야 이해관계자 자문 + 대학원 수업 관찰을 통해 <b>7대 설계 목표</b> 수립
+          </li>
+        </ul>
+      </div>
+
+      <div class="dr-card">
+        <span class="dr-kicker">대안 B · 전문가 / 개발자 포머티브 인터뷰</span>
+        <h3>도메인 실무자의 병목을 직접 인터뷰</h3>
+        <p>UIST 툴킷 논문에서 가장 보편적인 방식으로, 3~20명 실무자·개발자 인터뷰로 3~4개 설계 요구사항을 정리합니다.</p>
+        <ul class="dr-item-list">
+          <li>
+            <div class="dr-item-head"><b>TransceiVR</b> <span class="td-yr">UIST '20</span> <a class="doi-mini" href="https://doi.org/10.1145/3379337.3415827" target="_blank" rel="noopener">DOI ↗</a></div>
+            전문가 포머티브 인터뷰로 비대칭 VR 협업의 고수준 설계 목표와 구현 공간 도출
+          </li>
+          <li>
+            <div class="dr-item-head"><b>Geno</b> <span class="td-yr">UIST '20</span> <a class="doi-mini" href="https://doi.org/10.1145/3379337.3415848" target="_blank" rel="noopener">DOI ↗</a></div>
+            포머티브 스터디로 기존 웹앱 음성 멀티모달 추가의 높은 진입 장벽 규명
+          </li>
+          <li>
+            <div class="dr-item-head"><b>GestureCanvas · SGToolkit</b> <button class="mini-chip" onclick="goPage(4)">→ #04</button> <button class="mini-chip" onclick="goPage(17)">→ #17</button></div>
+            VR 디자이너·개발자 10명(GestureCanvas), 제스처 전문가 3명(SGToolkit) 인터뷰로 요구사항 도출
+          </li>
+          <li>
+            <div class="dr-item-head"><b>SpeLL ('26) · GLITTER ('25)</b> <a class="doi-mini" href="https://doi.org/10.1145/3830398.3830697" target="_blank" rel="noopener">SpeLL ↗</a> <a class="doi-mini" href="https://doi.org/10.1145/3746059.3747742" target="_blank" rel="noopener">GLITTER ↗</a></div>
+            VFX 디자이너 / 학생 포머티브 스터디로 3대 설계 요구사항·인지 장벽 도출
+          </li>
+        </ul>
+      </div>
+
+      <div class="dr-card">
+        <span class="dr-kicker">대안 C · 기존 사례 / 코퍼스 Elicitation</span>
+        <h3>기존 산출물·행동 데이터에서 분류체계 추출</h3>
+        <p>인간 인터뷰 대신 기존 앱·산출물·영상 코퍼스를 코딩하거나 사용자 elicitation으로 시스템 모델을 정당화합니다.</p>
+        <ul class="dr-item-list">
+          <li>
+            <div class="dr-item-head"><b>MechARspace</b> <span class="td-yr">UIST '22</span> <button class="mini-chip" onclick="goPage(5)">→ #05</button></div>
+            장난감 디자인 수업 산출물 78종 elicitation 분석으로 양방향 바인딩 모델 도출
+          </li>
+          <li>
+            <div class="dr-item-head"><b>Augmented Math · CrossTalk</b> <button class="mini-chip" onclick="goPage(8)">→ #08</button> <button class="mini-chip" onclick="goPage(24)">→ #24</button></div>
+            43개 수학 웹 오픈 코딩(Augmented Math), 60시간 회의 영상 분석(CrossTalk)으로 설계 개념 도출
+          </li>
+          <li>
+            <div class="dr-item-head"><b>Augmented Physics</b> <span class="td-yr">UIST '24</span> <a class="doi-mini" href="https://doi.org/10.1145/3654777.3676392" target="_blank" rel="noopener">DOI ↗</a></div>
+            7명 참여 elicitation 스터디에서 물리 교과서 인터랙션 시뮬레이션 요구 도출
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dr-note">
+      <b>구분 참고 — 워크숍을 '사전 Design Rationale 결정'이 아니라 '사후 평가(Summative Eval)'에만 사용한 UIST 툴킷:</b>
+      <a href="https://doi.org/10.1145/3586183.3606815" target="_blank" rel="noopener">EmTex ('23, 25명 워크숍) ↗</a> ·
+      <a href="https://doi.org/10.1145/3586183.3606833" target="_blank" rel="noopener">Cells, Generators, and Lenses ('23, N=3 디자이너 워크숍) ↗</a> ·
+      <a href="https://doi.org/10.1145/3332165.3347935" target="_blank" rel="noopener">SCALE ('19, 제품 디자이너 워크숍) ↗</a> ·
+      <a href="https://doi.org/10.1145/3672539.3686347" target="_blank" rel="noopener">CARDinality Game Jam ('24, 9명) ↗</a> ·
+      <a href="https://doi.org/10.1145/2807442.2807483" target="_blank" rel="noopener">MoveableMaker ('15) ↗</a> ·
+      <button class="mini-chip" onclick="goPage(16)" style="vertical-align:1px">Sound2Haptic (#16)</button>
+      <br><span style="color:var(--text-tertiary)">※ 전수 검색은 초록 기반이므로, Mul-O처럼 초록에는 사후 평가만 적고 본문 Section 3에만 사전 워크숍을 기재한 논문이 추가로 존재할 수 있습니다.</span>
+    </div>
+
+    <div class="dr-strategy">
+      <div class="dr-slbl">💡 SymbAIR Design Rationale 워크숍 전략 제안</div>
+      <b>Lorgnette 방식</b>(디자인 워크숍에서 개발자·비개발자가 만들고 싶은 크로스-디바이스·센싱·AI 앱 시나리오를 수집하고, 그중 <b>몇 %가 SymbAIR의 Service–Connect–Device–Runner 추상화로 커버되는지 정량 제시</b>)과 <b>Mul-O 방식</b>(소규모 3~5명 참여형 워크숍 + WoZ로 3~4개 설계 원칙을 합의한 뒤 사후 팀 워크숍으로 검증)을 결합하면 UIST 리뷰어에게 추상화 선택의 필연성과 실용성을 동시에 설득할 수 있습니다.
     </div>
   </section>
 
